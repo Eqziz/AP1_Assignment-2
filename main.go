@@ -20,7 +20,7 @@ func main() {
 	srv := server.New(kvStore)
 
 	statsWorker := worker.New(5*time.Second, func() (int64, int) {
-		return srv.Requests(), len(kvStore.Snapshot())
+		return srv.Requests(), kvStore.Len()
 	})
 	statsWorker.Start()
 

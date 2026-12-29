@@ -120,7 +120,7 @@ func (s *Server) handleDeleteData(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleStats(w http.ResponseWriter, _ *http.Request) {
 	s.writeJSON(w, http.StatusOK, model.StatsResponse{
 		Requests:      s.Requests(),
-		Keys:          len(s.store.Snapshot()),
+		Keys:          s.store.Len(),
 		UptimeSeconds: int64(time.Since(s.startTime).Seconds()),
 	})
 }

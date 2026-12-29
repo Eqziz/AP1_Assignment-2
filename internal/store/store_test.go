@@ -55,6 +55,26 @@ func TestStoreCRUD(t *testing.T) {
 	}
 }
 
+func TestStoreLen(t *testing.T) {
+	s := NewStore[string, string]()
+	if got := s.Len(); got != 0 {
+		t.Fatalf("expected Len()=0, got %d", got)
+	}
+	s.Set("a", "1")
+	s.Set("b", "2")
+	if got := s.Len(); got != 2 {
+		t.Fatalf("expected Len()=2, got %d", got)
+	}
+	s.Set("a", "updated")
+	if got := s.Len(); got != 2 {
+		t.Fatalf("expected Len()=2 after overwrite, got %d", got)
+	}
+	s.Delete("a")
+	if got := s.Len(); got != 1 {
+		t.Fatalf("expected Len()=1 after delete, got %d", got)
+	}
+}
+
 func TestStoreConcurrentAccess(t *testing.T) {
 	s := NewStore[string, int]()
 	const goroutines = 20
